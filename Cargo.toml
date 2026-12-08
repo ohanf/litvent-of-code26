@@ -1,0 +1,10 @@
+[package]
+name = "litvent26"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+itertools = "0.15.0"
+
+[build-dependencies]
+mdlit-core = { version = "0.2.0", default-features = false, features = ["build"] }

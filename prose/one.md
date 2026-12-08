@@ -113,7 +113,7 @@ Nice. So what we need to do is:
 Now all we have to do is wire the input into the solver iterator chain
 
 ```rust ${three largest}
-fn solve_pt1(input: &str) -> Option<u32> {
+pub(crate) fn solve_pt1(input: &str) -> Option<u32> {
     @{parse and count}
     // This being broken out will make sense shortly
     @{largest}
@@ -138,7 +138,7 @@ For the example, those are `45`, `78`, and `55` which multiply to `193050`.
 There are of course many ways to solve this, but since we wrote it modularly *and* we have the power of codegen (*and* I wrote this doc after having solved both parts), we can do this in a couple lines by swapping out one of the elements in the iterator chain:
 
 ```rust ${three smallest}
-fn solve_pt2(input: &str) -> Option<u32> {
+pub(crate) fn solve_pt2(input: &str) -> Option<u32> {
     @{parse and count}
     .k_smallest_by(3, |(_anum, acount), (_bnum, bcount)| acount.cmp(bcount))
     @{map reduce}
